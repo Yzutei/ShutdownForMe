@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shutdown For Me</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  </head>
+  <body>
+    <h1 class="Title">Shutdown For Me</h1>
+    <div class="container">
+      <h3>Shutdown Options</h3>
+      <div class="button-container">
+        <button class="button" id="shutdownButton">&#9211; Shutdown</button>
+        <button class="button" id="restartButton">&#10226; Restart</button>
+        <button class="button" id="sleepButton">&#9214; Sleep</button>
+        <button class="button" id="showTimerButton">&#9201; Show Timer</button>
+        <button class="button cancel-button" id="cancelButton">
+          &#10006; Cancel Shutdown
+        </button>
+      </div>
+
+      <div class="hidden" id="timerContainer">
+        <div class="timer-input-grid">
+          <input
+            type="number"
+            id="timerHours"
+            class="timer-input"
+            min="0"
+            placeholder="Hours"
+          />
+          <input
+            type="number"
+            id="timerMinutes"
+            class="timer-input"
+            min="0"
+            max="59"
+            placeholder="Minutes"
+          />
+          <input
+            type="number"
+            id="timerSeconds"
+            class="timer-input"
+            min="0"
+            max="59"
+            placeholder="Seconds"
+          />
+        </div>
+        <select id="timerAction" class="timer-input timer-select">
+          <option value="shutdown">Shutdown</option>
+          <option value="restart">Restart</option>
+        </select>
+        <button class="button" id="startTimerButton">Start Timer</button>
+
+        <div id="countdownDisplay" class="hidden">
+          <p>Time Remaining: <span id="timeRemaining">00:00:00</span></p>
+          <div class="progress-bar-container">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
